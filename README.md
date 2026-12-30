@@ -61,7 +61,7 @@ npm run dev
 | `DEMO_PASSWORD` | Password for the sign-in screen. Leave it empty to turn the sign-in screen off (handy locally). |
 | `AUTH_SECRET` | Long random text that signs the sign-in cookie. At least 32 characters. Make one with the command below. |
 | `DEMO_MODE` | `true` on the demo site (and locally): demo users, "Try it as..." and `db:reset` / `db:seed`. Anything else is real use: individual sign-in only, and resets refuse to run. |
-| `DEMO_COMPANY` | Which company the demo data shows, for `db:reset` / `db:seed`. `generic` (default): "Demo Manufacturing Co., Pune", numbers like DMC/QT/…, and the company line under the ERPOne logo hidden. `acdri`: the AutoCluster (ACDRI) profile and ACDRI/ numbers. Machines, rate card and stories are the same. Example: `DEMO_COMPANY=acdri npm run db:reset`. |
+| `DEMO_COMPANY` | Which company the demo data shows, for `db:reset` / `db:seed`. `generic` (default): "Demo Manufacturing Co., Pune", numbers like DMC/QT/…, and the company line under the ERPOne logo hidden. `apex`: the APEX profile and APEX/ numbers. Machines, rate card and stories are the same. Example: `DEMO_COMPANY=apex npm run db:reset`. |
 | `CRON_SECRET` | Vercel only: long random text that lets Vercel's nightly clean-up (`/api/cron/clean-up`) run. Make one with the command below. |
 | `BLOB_READ_WRITE_TOKEN` | Vercel Blob store's read-write token (Vercel > Storage > your Blob store). Needed to upload and view PO copies and tax invoices, and for the sample PDFs in the demo data. |
 
@@ -112,7 +112,7 @@ The Inventory demo adds 6 months of history before the story quotations (that's 
 ### Other commands
 
 ```zsh
-npm test            # pricing, validation, sign-in, Orders & Billing, CRM and Inventory tests (Vitest; DB tests use a local "acdri_test" database)
+npm test            # pricing, validation, sign-in, Orders & Billing, CRM and Inventory tests (Vitest; DB tests use a local "erpone_test" database)
 npm run typecheck   # TypeScript check
 npm run lint        # ESLint
 npm run test:pages  # opens every page in every sign-in state on the dev server; fails on any Next.js or server console error
@@ -131,7 +131,7 @@ node scripts/embed-fonts.mjs   # only if you change the PDF fonts in assets/font
 
 ### 1. Neon database
 1. Keep a copy of your local settings: `cp .env.local .env.local.localdb`
-2. Sign in at https://console.neon.tech and click **New Project**. Name: `autocluster-erp`. Region: **AWS Asia Pacific (Mumbai)** if listed, otherwise **Singapore**.
+2. Sign in at https://console.neon.tech and click **New Project**. Name: `erpone`. Region: **AWS Asia Pacific (Mumbai)** if listed, otherwise **Singapore**.
 3. Click **Connect**. With **Connection pooling ON**, copy the string into `.env.local` as `DATABASE_URL=`.
 4. Turn **Connection pooling OFF**, copy the string into `.env.local` as `DATABASE_URL_UNPOOLED=`.
 5. Add `DEMO_PASSWORD=` with a password of your choice. Make sure `AUTH_SECRET=` is filled in.
@@ -145,7 +145,7 @@ npm run start      # test at http://localhost:3000 against Neon
 ```
 
 ### 2. GitHub
-Push the code to a **private** repository (for example `autocluster-erp-demo`). Check `git status` first: no `.env` file except `.env.example` may appear.
+Push the code to a **private** repository (for example `erpone-demo`). Check `git status` first: no `.env` file except `.env.example` may appear.
 
 ### 3. Vercel
 1. At https://vercel.com click **Add New > Project** and import the repository. Leave the framework (Next.js) and build settings as they are.

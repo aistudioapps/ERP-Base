@@ -149,13 +149,13 @@ describe.skipIf(skip)("planning demo data (database)", () => {
     expect(overBlocks.rows).toHaveLength(0);
   });
 
-  it("generic demo: no ACDRI / AutoCluster / Auto Cluster anywhere in the data", async () => {
+  it("generic demo: no APEX anywhere in the data", async () => {
     const cols = await db.execute<{ table_name: string; column_name: string }>(
       sql`select table_name, column_name from information_schema.columns where table_schema = 'public' and data_type in ('text', 'character varying', 'jsonb', 'json', 'ARRAY')`,
     );
     const hits: string[] = [];
     for (const c of cols.rows) {
-      const r = await db.execute<{ n: number }>(sql.raw(`select count(*)::int as n from "${c.table_name}" where "${c.column_name}"::text ~* '(acdri|auto ?cluster)'`));
+      const r = await db.execute<{ n: number }>(sql.raw(`select count(*)::int as n from "${c.table_name}" where "${c.column_name}"::text ~* '(apex)'`));
       if (r.rows[0].n) hits.push(`${c.table_name}.${c.column_name}: ${r.rows[0].n}`);
     }
     expect(hits).toEqual([]);

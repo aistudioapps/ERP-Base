@@ -68,7 +68,7 @@ async function newDocument(
   fields: Partial<typeof invDocuments.$inferInsert> & { docDate: string },
 ): Promise<{ id: string; docNo: string }> {
   const [set] = await tx.select().from(settings).where(eq(settings.id, 1));
-  const prefix = type === "IN" ? (set?.invInPrefix ?? "ACDRI/IN") : type === "OUT" ? (set?.invOutPrefix ?? "ACDRI/OUT") : (set?.invAdjPrefix ?? "ACDRI/ADJ");
+  const prefix = type === "IN" ? (set?.invInPrefix ?? "APEX/IN") : type === "OUT" ? (set?.invOutPrefix ?? "APEX/OUT") : (set?.invAdjPrefix ?? "APEX/ADJ");
   const fy = financialYear(new Date(`${fields.docDate}T00:00:00`));
   const seq = await nextInvSeq(tx, `${type}:${fy}`);
   const docNo = formatQuoteNo(prefix, fy, seq);

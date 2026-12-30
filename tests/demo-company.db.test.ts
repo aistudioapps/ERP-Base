@@ -11,7 +11,7 @@ afterAll(async () => {
   await pool.end();
 });
 
-async function load(company?: "generic" | "acdri") {
+async function load(company?: "generic" | "apex") {
   await db.transaction(async (tx) => {
     await wipe(tx);
     await loadDemoData(tx, { quiet: true, company });
@@ -23,22 +23,22 @@ async function load(company?: "generic" | "acdri") {
 }
 
 describe("DEMO_COMPANY", () => {
-  it("is generic unless set to acdri; anything else stops", () => {
+  it("is generic unless set to apex; anything else stops", () => {
     expect(demoCompany(undefined)).toBe("generic");
     expect(demoCompany("")).toBe("generic");
-    expect(demoCompany("ACDRI")).toBe("acdri");
-    expect(() => demoCompany("mccia")).toThrow('DEMO_COMPANY must be "generic" or "acdri"');
+    expect(demoCompany("APEX")).toBe("apex");
+    expect(() => demoCompany("mccia")).toThrow('DEMO_COMPANY must be "generic" or "apex"');
   });
 });
 
 describe.skipIf(skip)("demo company profiles (database)", () => {
-  it("generic and acdri differ only in the company profile and numbers; the rate card is the same", async () => {
+  it("generic and apex differ only in the company profile and numbers; the rate card is the same", async () => {
     const g = await load("generic");
     expect(g.set).toMatchObject({ orgName: "Demo Manufacturing Co., Pune", showOrgName: false, quotePrefix: "DMC/QT", ticketPrefix: "DMC/TK" });
     expect(g.quotes.every((q) => q.quoteNo.startsWith("DMC/QT/"))).toBe(true);
-    const a = await load("acdri");
-    expect(a.set).toMatchObject({ orgName: "Auto Cluster Development and Research Institute (ACDRI)", showOrgName: true, quotePrefix: "ACDRI/QT", ticketPrefix: "ACDRI/TK", leadPrefix: "ACDRI/EN" });
-    expect(a.quotes.map((q) => q.quoteNo)).toEqual(g.quotes.map((q) => q.quoteNo.replace("DMC/", "ACDRI/")));
+    const a = await load("apex");
+    expect(a.set).toMatchObject({ orgName: "Apex Tech Centre", showOrgName: true, quotePrefix: "APEX/QT", ticketPrefix: "APEX/TK", leadPrefix: "APEX/EN" });
+    expect(a.quotes.map((q) => q.quoteNo)).toEqual(g.quotes.map((q) => q.quoteNo.replace("DMC/", "APEX/")));
     expect(a.services).toEqual(g.services);
     expect(a.set.defaultTerms).toBe(g.set.defaultTerms);
   }, 120_000);

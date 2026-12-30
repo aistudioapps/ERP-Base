@@ -191,7 +191,7 @@ export async function createLead(db: DB | Tx, input: LeadInput, opts: { createdA
     const createdAt = opts.createdAt ?? new Date();
     const fy = financialYear(new Date(`${todayInIndia(createdAt)}T00:00:00`));
     const seq = await nextLeadSeq(tx, fy);
-    const leadNo = formatQuoteNo(set?.prefix ?? "ACDRI/EN", fy, seq);
+    const leadNo = formatQuoteNo(set?.prefix ?? "APEX/EN", fy, seq);
     const [lead] = await tx
       .insert(leads)
       .values({

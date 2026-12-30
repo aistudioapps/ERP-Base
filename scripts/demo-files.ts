@@ -12,8 +12,8 @@ import { blobAuth, blobConfigured } from "../lib/blob";
 import { uploadPath, type BlobEnv, type FileKindName } from "../lib/files";
 
 type Staged = { path: string; bytes: Uint8Array; contentType: string };
-const g = globalThis as unknown as { acdriStagedFiles?: Staged[] };
-const staged = (g.acdriStagedFiles ??= []);
+const g = globalThis as unknown as { erponeStagedFiles?: Staged[] };
+const staged = (g.erponeStagedFiles ??= []);
 
 const suffix = () => randomBytes(24).toString("base64url").replace(/[^A-Za-z0-9]/g, "").slice(0, 30);
 

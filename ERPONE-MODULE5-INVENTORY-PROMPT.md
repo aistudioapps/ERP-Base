@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Module 5 (Inventory)
+# Build Prompt: ERPOne Module 5 (Inventory)
 
-The AutoCluster ERP has CRM, Customers, Quotations and Orders & Billing working, live on Vercel with Neon. Now add **Inventory**: track raw materials and consumables, record what each job uses, know what to reorder before it runs out, and see the numbers needed for decisions (what materials cost per job, how much each service keeps after materials, where money is locked in stock, which prices are rising).
+The ERPOne has CRM, Customers, Quotations and Orders & Billing working, live on Vercel with Neon. Now add **Inventory**: track raw materials and consumables, record what each job uses, know what to reorder before it runs out, and see the numbers needed for decisions (what materials cost per job, how much each service keeps after materials, where money is locked in stock, which prices are rising).
 
 Model it on the standard stock flow in **Odoo Inventory** and **Zoho Inventory**, simplified for non-technical lab and store staff.
 
@@ -117,9 +117,9 @@ Each save creates one numbered record with one or more lines. Numbering works li
 
 | Record | Number | Covers |
 |---|---|---|
-| Stock received | `ACDRI/IN/2026-27/0001` | Stock arriving from a supplier |
-| Stock used | `ACDRI/OUT/2026-27/0001` | Stock used for a job, or for internal use |
-| Stock adjusted | `ACDRI/ADJ/2026-27/0001` | Corrections, damage, expiry, stock counts |
+| Stock received | `APEX/IN/2026-27/0001` | Stock arriving from a supplier |
+| Stock used | `APEX/OUT/2026-27/0001` | Stock used for a job, or for internal use |
+| Stock adjusted | `APEX/ADJ/2026-27/0001` | Corrections, damage, expiry, stock counts |
 
 **"Done by"** on every record: a dropdown of team members (the same list as the CRM, from Settings). It remembers the last choice on that device.
 
@@ -220,7 +220,7 @@ Each save creates one numbered record with one or more lines. Numbering works li
 - Tick items, then **"Send to supplier"**:
   - **WhatsApp:** `wa.me` to the supplier's mobile with a ready-written list of items and quantities.
   - **Email:** `mailto:` with the same list.
-  - **Download:** PDF or Excel order list, with ACDRI's details from Settings.
+  - **Download:** PDF or Excel order list, with APEX's details from Settings.
 - Sending marks each item **"Ordered on 20 Nov"**, so nobody orders twice. The marker clears when stock of that item is received from that supplier, or by hand.
 - This is not a full supplier purchase-order system yet. Keep a short note in the README.
 
@@ -300,7 +300,7 @@ Editable lists (add, rename, reorder, hide when in use):
 - Adjustment reasons
 
 Values:
-- Number prefixes (`ACDRI/IN`, `ACDRI/OUT`, `ACDRI/ADJ`, item code prefix `ITM`)
+- Number prefixes (`APEX/IN`, `APEX/OUT`, `APEX/ADJ`, item code prefix `ITM`)
 - Expiry warning days (30)
 - Days used for average use (90)
 - Safety days (7)

@@ -1,11 +1,11 @@
 /**
- * Which company the demo data shows (db:reset and db:seed): DEMO_COMPANY=generic (the default) or acdri.
+ * Which company the demo data shows (db:reset and db:seed): DEMO_COMPANY=generic (the default) or apex.
  * - generic: "Demo Manufacturing Co., Pune" with DMC/ numbers and the company line hidden under the logo,
  *   for showing ERPOne to any manufacturing company.
- * - acdri: the AutoCluster (ACDRI) profile and numbers, for showing AutoCluster itself.
+ * - apex: the APEX profile and numbers, for showing APEX itself.
  * Machines, rate card and stories are the same for both.
  */
-export type DemoCompany = "generic" | "acdri";
+export type DemoCompany = "generic" | "apex";
 
 export interface CompanyProfile {
   orgName: string;
@@ -23,7 +23,7 @@ export interface CompanyProfile {
 }
 
 /** Prefix of the sample tax invoices (they are uploaded documents, not numbered by ERPOne). */
-export const INVOICE_PREFIX: Record<DemoCompany, string> = { generic: "DMC/INV", acdri: "MCCIA" };
+export const INVOICE_PREFIX: Record<DemoCompany, string> = { generic: "DMC/INV", apex: "MCCIA" };
 
 /** The invoice prefix for the company already saved in Settings (found by its quotation prefix). */
 export function invoicePrefixFor(quotePrefix: string): string {
@@ -46,26 +46,26 @@ export const COMPANY_PROFILES: Record<DemoCompany, CompanyProfile> = {
     invOutPrefix: "DMC/OUT",
     invAdjPrefix: "DMC/ADJ",
   },
-  acdri: {
-    orgName: "Auto Cluster Development and Research Institute (ACDRI)",
-    orgAddress: "H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019, Maharashtra",
-    orgGstin: "27AAACA1234B1ZC",
-    orgPhone: "+91 20 6633 3700",
-    orgEmail: "customersupport@autoclusterpune.org",
+  apex: {
+    orgName: "Apex Tech Centre",
+    orgAddress: "Plot No. 45, Technology Park, Pune 411 001, Maharashtra",
+    orgGstin: "27AABCA5678C1Z3",
+    orgPhone: "+91 20 4000 5678",
+    orgEmail: "info@apex-tech.example",
     showOrgName: true,
-    quotePrefix: "ACDRI/QT",
-    ticketPrefix: "ACDRI/TK",
-    leadPrefix: "ACDRI/EN",
-    invInPrefix: "ACDRI/IN",
-    invOutPrefix: "ACDRI/OUT",
-    invAdjPrefix: "ACDRI/ADJ",
+    quotePrefix: "APEX/QT",
+    ticketPrefix: "APEX/TK",
+    leadPrefix: "APEX/EN",
+    invInPrefix: "APEX/IN",
+    invOutPrefix: "APEX/OUT",
+    invAdjPrefix: "APEX/ADJ",
   },
 };
 
-/** DEMO_COMPANY from the environment; anything other than generic or acdri stops the script. */
+/** DEMO_COMPANY from the environment; anything other than generic or apex stops the script. */
 export function demoCompany(value = process.env.DEMO_COMPANY): DemoCompany {
   const v = (value ?? "").trim().toLowerCase();
   if (v === "" || v === "generic") return "generic";
-  if (v === "acdri") return "acdri";
-  throw new Error(`DEMO_COMPANY must be "generic" or "acdri" (it is "${value}"). Nothing was changed.`);
+  if (v === "apex") return "apex";
+  throw new Error(`DEMO_COMPANY must be "generic" or "apex" (it is "${value}"). Nothing was changed.`);
 }

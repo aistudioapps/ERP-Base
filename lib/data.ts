@@ -292,5 +292,5 @@ export async function getNextQuoteNoPreview() {
   const fy = financialYear(new Date());
   const [s] = await db.select({ prefix: settings.quotePrefix }).from(settings).where(eq(settings.id, 1));
   const [c] = await db.select().from(quoteCounters).where(eq(quoteCounters.fy, fy));
-  return formatQuoteNo(s?.prefix ?? "ACDRI/QT", fy, (c?.lastSeq ?? 0) + 1);
+  return formatQuoteNo(s?.prefix ?? "APEX/QT", fy, (c?.lastSeq ?? 0) + 1);
 }

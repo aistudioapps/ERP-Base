@@ -1,5 +1,5 @@
 /**
- * The Planning demo (brief section 13): ACDRI's 33 machines, holidays, and 8 weeks of jobs with
+ * The Planning demo (brief section 13): APEX's 33 machines, holidays, and 8 weeks of jobs with
  * bookings and time logs, plus the next 2 weeks. Runs last, after the other demos, and turns the
  * jobs their tickets created into a believable history. Uses a fixed random seed.
  *
@@ -33,7 +33,7 @@ import { samplePdf } from "./demo-orders";
 
 type M = { dept: string; name: string; make?: string; specs?: string; standards?: string; services?: string[]; parallel?: number; nonstop?: boolean; stay?: boolean; nabl?: boolean; notes?: string };
 
-/** ACDRI's machines, from the equipment catalogue (plus 3 that are only on the rate card). */
+/** APEX's machines (plus 3 that are only on the rate card). */
 export const DEMO_MACHINES: M[] = [
   { dept: "PPF", name: "5-Axis VMC (Non-Continuous)", make: "Rambaudi", specs: "Large-envelope 5-axis: 2D/3D profiles, boring, drilling, reaming, side-face work", services: ["5-axis machining"] },
   { dept: "PPF", name: "3-Axis VMC", make: "Hartford", specs: "16-tool automatic tool changer: profiling, boring, drilling, reaming" },

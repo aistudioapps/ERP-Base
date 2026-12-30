@@ -17,8 +17,8 @@ export interface CountScope {
   deptCode?: string | null;
 }
 
-/** Count numbers follow the adjustment prefix: ACDRI/ADJ -> ACDRI/CNT/2026-27/0001. */
-export const countPrefix = (adjPrefix: string | null | undefined) => (adjPrefix || "ACDRI/ADJ").replace(/[^/]+$/, "CNT");
+/** Count numbers follow the adjustment prefix: APEX/ADJ -> APEX/CNT/2026-27/0001. */
+export const countPrefix = (adjPrefix: string | null | undefined) => (adjPrefix || "APEX/ADJ").replace(/[^/]+$/, "CNT");
 
 export async function startCount(db: DB | Tx, input: CountScope & { doneBy?: string | null }, opts: { today?: string } = {}) {
   const today = opts.today ?? todayInIndia();

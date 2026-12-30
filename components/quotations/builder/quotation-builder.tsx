@@ -97,7 +97,7 @@ export function QuotationBuilder({
 }) {
   const router = useRouter();
   const pricing = useMemo(() => toPricingSettings(settings), [settings]);
-  const storageKey = existing ? `acdri:quote-builder:${existing.id}` : fromLead ? `acdri:quote-builder:new:lead:${fromLead.id}` : "acdri:quote-builder:new";
+  const storageKey = existing ? `erpone:quote-builder:${existing.id}` : fromLead ? `erpone:quote-builder:new:lead:${fromLead.id}` : "erpone:quote-builder:new";
   const today = todayIso();
 
   const [step, setStep] = useState<Step>(existing ? 2 : initialCustomerId ? 2 : 1);

@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Module 7 (Users, Roles & Sign-in)
+# Build Prompt: ERPOne Module 7 (Users, Roles & Sign-in)
 
-The AutoCluster ERP has CRM, Customers, Quotations, Orders & Billing, Planning and Inventory working, live on Vercel with Neon. Today everyone signs in with one shared demo password and is recorded as "Demo User". "Assigned to", "Done by" and "Who's working?" are picked by hand from a names-only team list.
+The ERPOne has CRM, Customers, Quotations, Orders & Billing, Planning and Inventory working, live on Vercel with Neon. Today everyone signs in with one shared demo password and is recorded as "Demo User". "Assigned to", "Done by" and "Who's working?" are picked by hand from a names-only team list.
 
 Now add **individual sign-in, roles and permissions**, so that:
 - every person has their own account
@@ -162,7 +162,7 @@ A user can have **several roles**; their permissions add up.
 
 ## 6. Sign-in page and profile
 
-- **Sign-in page** in the light theme with the ACDRI name:
+- **Sign-in page** in the light theme with the APEX name:
   - email, password with a "Show" toggle, "Keep me signed in", "Sign in"
   - plain errors: "Email or password is not right." and "Too many tries. Try again in 15 minutes."
 - **First sign-in with a temporary password:** a "Choose your new password" screen before anything else.

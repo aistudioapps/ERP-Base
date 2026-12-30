@@ -101,10 +101,10 @@ export function CustomerWizard({ departments, services, pricing, initial, onSave
   const editing = !!initial;
   const embedded = !!onSaved;
   const storageKey = editing
-    ? `acdri:customer-wizard:${initial.id}`
+    ? `erpone:customer-wizard:${initial.id}`
     : fromLead
-      ? `acdri:customer-wizard:new:lead:${fromLead.id}`
-      : `acdri:customer-wizard:new${embedded ? ":panel" : ""}`;
+      ? `erpone:customer-wizard:new:lead:${fromLead.id}`
+      : `erpone:customer-wizard:new${embedded ? ":panel" : ""}`;
 
   const [step, setStep] = useState<Step>(1);
   const [customerId, setCustomerId] = useState<string | null>(initial?.id ?? null);

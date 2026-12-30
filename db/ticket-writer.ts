@@ -96,7 +96,7 @@ export async function openTicketsForQuotation(tx: Conn, quotationId: string, tod
   for (const it of missing) {
     const v = values[items.indexOf(it)];
     const seq = await nextTicketSeq(tx, fy);
-    const ticketNo = formatQuoteNo(s?.prefix ?? "ACDRI/TK", fy, seq);
+    const ticketNo = formatQuoteNo(s?.prefix ?? "APEX/TK", fy, seq);
     const snapshot: TicketSnapshot = {
       quoteNo: q.quoteNo,
       companyName: q.customerSnapshot.companyName,

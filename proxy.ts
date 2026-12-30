@@ -39,7 +39,7 @@ export function proxy(request: NextRequest) {
   }
 
   if (OPEN.some((p) => pathname === p || pathname.startsWith(`${p}/`))) return NextResponse.next();
-  if (getSessionCookie(request, { cookiePrefix: "acdri" })) return NextResponse.next();
+  if (getSessionCookie(request, { cookiePrefix: "erpone" })) return NextResponse.next();
 
   // Shared shop-floor device: an operator's PIN session may use the app (the server limits it to
   // Today's work); with nobody signed in, the device shows the names on /floor.

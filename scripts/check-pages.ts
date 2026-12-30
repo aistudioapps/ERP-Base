@@ -7,7 +7,7 @@
  * States: signed out; signed in as each demo role (the same kind of session "Try it as" makes); a
  * shared shop-floor device with nobody signed in; a PIN session on it; an Admin on it.
  *
- * PAGES_FORBID="acdri|auto ?cluster" also fails on any page containing those words (e.g. for a generic demo).
+ * PAGES_FORBID="apex|auto ?cluster" also fails on any page containing those words (e.g. for a generic demo).
  * PAGES_STATES="shared device" checks only the states whose names contain that text (comma-separated).
  *
  * Runs against the local demo database only (DEMO_MODE=true, a localhost DATABASE_URL). It starts its
@@ -172,7 +172,7 @@ async function main() {
         // The friendly page is drawn in the browser when the refusal comes after streaming starts: look for Next's marker too.
         const refused = /You don(&#x27;|')t have access to/.test(body) || body.includes("NEXT_HTTP_ERROR_FALLBACK;403");
         if (refused && area !== "/" && body.includes(`href="${area}"`) && !/\/(new|edit|import)(\/|$)|\/insights/.test(u)) problems.push(`${st.name}: ${u} showed "no access" although their menu offers ${area}`);
-        // PAGES_FORBID="acdri|auto ?cluster": words that must not appear anywhere in a page (its HTML and the data streamed with it).
+        // PAGES_FORBID="apex|auto ?cluster": words that must not appear anywhere in a page (its HTML and the data streamed with it).
         // (The dev server's debug info carries this project's folder path; production pages don't, so it is left out.)
         const hit = FORBID ? body.replaceAll(path.resolve(".."), "").match(FORBID) : null;
         if (hit) problems.push(`${st.name}: ${u} contains "${hit[0]}" (…${body.slice(Math.max(0, hit.index! - 60), hit.index! + 60).replace(/\s+/g, " ")}…)`);

@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Module 4 (CRM: Enquiries Pipeline)
+# Build Prompt: ERPOne Module 4 (CRM: Enquiries Pipeline)
 
-The AutoCluster ERP has Customers, Quotations and Orders & Billing working, live on Vercel with Neon. Now add the step that comes before all of them: a **basic CRM**, where every enquiry is tracked on a Kanban board from first contact until it is won or lost.
+The ERPOne has Customers, Quotations and Orders & Billing working, live on Vercel with Neon. Now add the step that comes before all of them: a **basic CRM**, where every enquiry is tracked on a Kanban board from first contact until it is won or lost.
 
 Model it on the standard lead and opportunity pipelines in **Odoo CRM** and **Zoho CRM**, simplified for non-technical staff.
 
@@ -125,7 +125,7 @@ At least one of Mobile or Email is required.
 - When the mobile, email or company name matches an existing enquiry or customer, show an amber note: "A customer with this mobile already exists: Sahyadri Auto Components. Link to it?"
 - Linking to a customer turns the toggle on and fills in the fields.
 
-**Enquiry number:** `ACDRI/EN/2026-27/0001`, by financial year, generated inside a transaction like quotation numbers. The prefix can be changed in Settings.
+**Enquiry number:** `APEX/EN/2026-27/0001`, by financial year, generated inside a transaction like quotation numbers. The prefix can be changed in Settings.
 
 ---
 
@@ -148,7 +148,7 @@ At least one of Mobile or Email is required.
 Each click is logged in the history ("WhatsApp opened by Demo User").
 
 Default WhatsApp message:
-> Dear {contact_name}, thank you for your enquiry with ACDRI AutoCluster, Pune about {enquiry_title}. We will be happy to help. Please let us know a convenient time to discuss.
+> Dear {contact_name}, thank you for your enquiry with APEX, Pune about {enquiry_title}. We will be happy to help. Please let us know a convenient time to discuss.
 
 ### 5.3 Activities (Odoo-style scheduled activities)
 - **"Plan activity" form:**
@@ -219,7 +219,7 @@ Each list can be edited: add, rename, reorder, and hide instead of delete when t
 - **Team members:**
   - Name, mobile (optional), email (optional), active switch.
   - Used for "Assigned to". These are names only, not sign-in accounts.
-- Enquiry number prefix (default `ACDRI/EN`)
+- Enquiry number prefix (default `APEX/EN`)
 - WhatsApp and email templates for enquiries. Placeholders: `{contact_name}`, `{company}`, `{enquiry_title}`.
 - **Automatic moves:**
   - "When a quotation is created from an enquiry, move it to:" [stage dropdown, default Negotiation, or "Don't move"]
@@ -244,7 +244,7 @@ Each list can be edited: add, rename, reorder, and hide instead of delete when t
    - Tickets open as they do today.
 4. **Quotation Rejected:** show a suggestion on the enquiry: "Its quotation was rejected. Mark the enquiry as lost?" with a button. Don't move it automatically.
 5. **Customer detail:** a new "Enquiries" tab listing that customer's enquiries.
-6. **Quotation detail:** "From enquiry ACDRI/EN/2026-27/0004" with a link.
+6. **Quotation detail:** "From enquiry APEX/EN/2026-27/0004" with a link.
 7. **Home page:**
    - Add 4 cards before the existing ones. Each opens the CRM with the matching filter.
      - New enquiries this month

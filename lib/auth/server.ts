@@ -4,5 +4,5 @@ import { nextCookies } from "better-auth/next-js";
 import { db } from "@/db";
 import { createAuth } from "./better-auth";
 
-const g = globalThis as unknown as { acdriAuth?: ReturnType<typeof createAuth> };
-export const auth = (g.acdriAuth ??= createAuth(db, { nextCookies: nextCookies() }));
+const g = globalThis as unknown as { erponeAuth?: ReturnType<typeof createAuth> };
+export const auth = (g.erponeAuth ??= createAuth(db, { nextCookies: nextCookies() }));

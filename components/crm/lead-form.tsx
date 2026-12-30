@@ -26,7 +26,7 @@ import { leadFormSchema, type LeadFormValues } from "@/lib/validation/lead";
 import { PriorityStars } from "./lead-bits";
 
 /** Saved by "Open full page", read by the full page, so nothing typed is lost. */
-export const LEAD_DRAFT_KEY = "acdri-crm-lead-draft";
+export const LEAD_DRAFT_KEY = "erpone-crm-lead-draft";
 
 export function saveLeadDraft(values: LeadFormValues, leadId?: string) {
   try {

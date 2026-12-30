@@ -2,7 +2,7 @@
 
 About 25 minutes. One story from enquiry to payment, then the shop floor, the store, the admin controls and the plan ahead. Every step says what to click and what everyone should see.
 
-The website is **https://autocluster-erp.vercel.app**. Names in **bold** are buttons, links or headings exactly as they appear on screen.
+The website is **https://your-project.vercel.app**. Names in **bold** are buttons, links or headings exactly as they appear on screen.
 
 The demo company is **Demo Manufacturing Co., Pune**, with numbers like DMC/QT/… (quotations), DMC/TK/… (tickets) and DMC/EN/… (enquiries). The top bar shows only the **ERPOne** logo and name.
 
@@ -19,7 +19,7 @@ The demo company is **Demo Manufacturing Co., Pune**, with numbers like DMC/QT/�
    - Type `RESET` when asked.
    - It takes about 5 to 8 minutes, and **the website pauses until it finishes**. Don't reset while anyone is using the site.
    - It ends with "Done. The database now holds clean demo data."
-   - To show AutoCluster itself instead, use `DEMO_COMPANY=acdri`: the same data with the ACDRI name and ACDRI/… numbers (the numbers in this script then start with ACDRI/ instead of DMC/).
+   - To show APEX itself instead, use `DEMO_COMPANY=apex`: the same data with the APEX name and APEX/… numbers (the numbers in this script then start with APEX/ instead of DMC/).
 2. **Have the demo password ready.** It's the outer password screen everyone sees first.
 3. **Have any small PDF on the laptop** (e.g. a page saved as PDF). Step 2 needs it as the "tax invoice file".
 4. **Have a phone or tablet ready** for step 4, the shop-floor tablet. A second browser window also works.

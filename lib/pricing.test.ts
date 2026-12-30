@@ -178,6 +178,6 @@ describe("formatting", () => {
     expect(financialYear(new Date(2099, 5, 1))).toBe("2099-00");
   });
   it("formats quotation numbers", () => {
-    expect(formatQuoteNo("ACDRI/QT", "2026-27", 1)).toBe("ACDRI/QT/2026-27/0001");
+    expect(formatQuoteNo("APEX/QT", "2026-27", 1)).toBe("APEX/QT/2026-27/0001");
   });
 });

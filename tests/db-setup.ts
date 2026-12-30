@@ -1,12 +1,12 @@
 /**
  * Vitest global setup for database tests.
- * Builds a fresh LOCAL test database (acdri_test) from the current schema.
+ * Builds a fresh LOCAL test database (erpone_test) from the current schema.
  * It never touches the database in .env.local.
  */
 import { execSync } from "node:child_process";
 import { Client } from "pg";
 
-export const TEST_DB_URL = process.env.TEST_DATABASE_URL ?? `postgres://${process.env.USER ?? "postgres"}@localhost:5432/acdri_test`;
+export const TEST_DB_URL = process.env.TEST_DATABASE_URL ?? `postgres://${process.env.USER ?? "postgres"}@localhost:5432/erpone_test`;
 
 export default async function setup() {
   const u = new URL(TEST_DB_URL);

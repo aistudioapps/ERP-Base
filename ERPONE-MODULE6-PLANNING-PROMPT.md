@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Module 6 (Job Planning & Machine Booking)
+# Build Prompt: ERPOne Module 6 (Job Planning & Machine Booking)
 
-The AutoCluster ERP has CRM, Customers, Quotations, Orders & Billing and Inventory working, live on Vercel with Neon. Now add **Planning**:
+The ERPOne has CRM, Customers, Quotations, Orders & Billing and Inventory working, live on Vercel with Neon. Now add **Planning**:
 - every accepted service becomes a job
 - jobs are booked on machines in a visual timeline
 - operators start and finish work from their phone
@@ -72,7 +72,7 @@ Same rules as before:
 ### 3.2 Machines list
 - Cards grouped by department. Each shows:
   - name, code, status chip
-  - **"Now: Job ACDRI/TK/... for Western Drive"** or "Free"
+  - **"Now: Job APEX/TK/... for Western Drive"** or "Free"
   - next booking
   - **Machine use % this week**
 - Buttons: "+ Add machine", "Block time".
@@ -193,7 +193,7 @@ Every change is logged in the job's history.
 3. A job can have several bookings (split work, or several machines).
 4. Each save locks the machine inside a transaction (`SELECT ... FOR UPDATE`), so two people can never book the same slot at the same moment.
 5. A booking that has started can't be moved. Only its end can be changed.
-6. Clashes are refused with a plain message, e.g. "SLA - 3D Systems 7000 HD is already booked for ACDRI/TK/2026-27/0007 from 10:00 to 14:00."
+6. Clashes are refused with a plain message, e.g. "SLA - 3D Systems 7000 HD is already booked for APEX/TK/2026-27/0007 from 10:00 to 14:00."
 
 ### 6.3 Tentative bookings (before the PO arrives)
 - Tickets still in "Waiting for PO" can be booked, but only as **tentative**, with a "Hold until" date (default today + 7 days, from Settings).
@@ -359,7 +359,7 @@ Store times as `timestamptz`. Do all working-hours maths in `lib/planning/` with
 
 Add to `db:seed` / `db:reset`, keeping all existing demo stories working:
 
-- **ACDRI's real machines**, from the equipment catalogue at https://auto-cluster-kohl.vercel.app/equipment, plus 3 machines that are on the rate card but not in the catalogue (33 in total). Use these exact names, makes and specs:
+- **APEX's machines**, plus 3 machines that are on the rate card but not in the catalogue (33 in total). Use these exact names, makes and specs:
 
   **PPF - Prototype Production Facility**
   | Machine | Make / model | Key specs | Runs on rate card service |
@@ -414,11 +414,11 @@ Add to `db:seed` / `db:reset`, keeping all existing demo stories working:
   |---|---|---|---|
   | Co-ordinate Measuring Machine (CMM) | Accurate Cordimesur | Large-bed measurement of dies, auto and mechanical parts, prototypes | (none) |
 
-- **Organisation profile in Settings:** set the demo defaults to ACDRI's real contact details from the website, so quotations and PDFs show them:
-  - Name: Auto Cluster Development and Research Institute (ACDRI)
-  - Address: H-Block, Plot No. C-181, Chinchwad East, Mumbai Pune Road, Pune 411 019, Maharashtra
-  - Phone: +91 20 6633 3700
-  - Email: customersupport@autoclusterpune.org
+- **Organisation profile in Settings:** set the demo defaults to APEX's contact details, so quotations and PDFs show them:
+  - Name: Apex Tech Centre (APEX)
+  - Address: Plot No. 45, Technology Park, Pune 411 001, Maharashtra
+  - Phone: +91 20 4000 5678
+  - Email: info@apex-tech.example
   - GSTIN stays a placeholder.
 - **Demo jobs** should include a few custom-item jobs on machines that aren't on the rate card (e.g. laser cutting, CMM inspection), so that path is shown.
 - Time settings for most services.

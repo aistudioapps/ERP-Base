@@ -6,11 +6,11 @@ const inService = { status: "AVAILABLE" as const, isActive: true };
 
 describe("a machine's live status", () => {
   it("Running: a job is running (the chip says which, and who)", () => {
-    expect(liveStatus({ machine: inService, now, running: { ticketNo: "ACDRI/TK/2026-27/0275", operator: "Rohan Deshpande" } })).toEqual({ kind: "running", label: "Running: 0275 (Rohan)" });
+    expect(liveStatus({ machine: inService, now, running: { ticketNo: "APEX/TK/2026-27/0275", operator: "Rohan Deshpande" } })).toEqual({ kind: "running", label: "Running: 0275 (Rohan)" });
   });
 
   it("a booking that has started is Running; one that hasn't is Booked, not started", () => {
-    const booking = { ticketNo: "ACDRI/TK/2026-27/0273" };
+    const booking = { ticketNo: "APEX/TK/2026-27/0273" };
     expect(liveStatus({ machine: inService, now, bookingNow: booking, running: { ticketNo: booking.ticketNo, operator: null } }).kind).toBe("running");
     expect(liveStatus({ machine: inService, now, bookingNow: booking })).toEqual({ kind: "booked", label: "Booked now: 0273, not started" });
   });

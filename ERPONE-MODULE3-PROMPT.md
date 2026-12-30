@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Module 3 (Orders & Billing Kanban)
+# Build Prompt: ERPOne Module 3 (Orders & Billing Kanban)
 
-The AutoCluster ERP demo already has **Customers** and **Quotation Generator** working, live on Vercel with Neon. Now add **Module 3: Orders & Billing**, a Kanban board that tracks every accepted service from PO to payment.
+The ERPOne demo already has **Customers** and **Quotation Generator** working, live on Vercel with Neon. Now add **Module 3: Orders & Billing**, a Kanban board that tracks every accepted service from PO to payment.
 
 Same rules as before:
 - Windows, PowerShell syntax for every command.
@@ -32,7 +32,7 @@ Same rules as before:
 ### 2.1 Opening tickets
 - Changing a quotation's status to **Accepted** shows a confirmation: "This will open 3 tickets, one for each service. Continue?"
 - On confirm, create one ticket per quotation line (custom items included) in a single transaction.
-- Ticket number: `ACDRI/TK/2026-27/0001`, by financial year, generated inside the transaction like quotation numbers, never reused.
+- Ticket number: `APEX/TK/2026-27/0001`, by financial year, generated inside the transaction like quotation numbers, never reused.
 - Never create duplicate tickets. If the status changes back and forth, tickets for a line are created only once (unique on quotation line).
 - **Ticket value:**
   - Each ticket stores a snapshot: service, department, quantity breakdown, list amount, member discount share, taxable value, GST (CGST + SGST or IGST) and total.
@@ -164,7 +164,7 @@ Reminders, notes and payments belong to the **invoice**. Every ticket on that in
 - The message templates live in Settings and can be edited. Placeholders: `{company}`, `{contact_name}`, `{invoice_no}`, `{invoice_date}`, `{amount_due}`, `{due_date}`, `{days_overdue}`.
 
 Default WhatsApp message:
-> Dear {contact_name}, this is a gentle reminder from ACDRI AutoCluster, Pune. Invoice {invoice_no} dated {invoice_date} for ₹{amount_due} is due on {due_date}. Kindly arrange the payment. Thank you.
+> Dear {contact_name}, this is a gentle reminder from APEX, Pune. Invoice {invoice_no} dated {invoice_date} for ₹{amount_due} is due on {due_date}. Kindly arrange the payment. Thank you.
 
 ### 6.3 Add follow-up note
 | Field | Rules |
@@ -205,7 +205,7 @@ Default WhatsApp message:
   - Outstanding (₹)
   - Overdue (₹)
 - **Settings:**
-  - Ticket number prefix (default `ACDRI/TK`)
+  - Ticket number prefix (default `APEX/TK`)
   - Default credit period (30)
   - WhatsApp and email reminder templates
   - Tally connection placeholder

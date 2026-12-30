@@ -4,7 +4,7 @@ import * as s from "@/db/schema";
 import { loadDemoData, wipe } from "@/scripts/demo-data";
 import { eq } from "drizzle-orm";
 
-export const TEST_DB_URL = process.env.TEST_DATABASE_URL ?? `postgres://${process.env.USER ?? "postgres"}@localhost:5432/acdri_test`;
+export const TEST_DB_URL = process.env.TEST_DATABASE_URL ?? `postgres://${process.env.USER ?? "postgres"}@localhost:5432/erpone_test`;
 
 export function testDb() {
   const pool = createPool(TEST_DB_URL, 12);

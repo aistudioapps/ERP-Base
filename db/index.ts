@@ -16,10 +16,10 @@ import { createDb, createPool, type DB } from "./client";
 
 export type { DB, Tx } from "./client";
 
-const globalForDb = globalThis as unknown as { acdriPool?: Pool; acdriDb?: DB };
+const globalForDb = globalThis as unknown as { erponePool?: Pool; erponeDb?: DB };
 
 function getDb(): DB {
-  if (globalForDb.acdriDb) return globalForDb.acdriDb;
+  if (globalForDb.erponeDb) return globalForDb.erponeDb;
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) {
     throw new Error(
@@ -29,9 +29,9 @@ function getDb(): DB {
   const pool = createPool(connectionString, process.env.VERCEL ? 3 : 5);
   // On Vercel, closes idle connections cleanly before a function instance is suspended.
   if (process.env.VERCEL) attachDatabasePool(pool);
-  globalForDb.acdriPool = pool;
-  globalForDb.acdriDb = createDb(pool);
-  return globalForDb.acdriDb;
+  globalForDb.erponePool = pool;
+  globalForDb.erponeDb = createDb(pool);
+  return globalForDb.erponeDb;
 }
 
 /** Same object as a normal Drizzle database; it just connects the first time it is used. */

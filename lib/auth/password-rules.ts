@@ -12,7 +12,7 @@ baseball123 superman123 batman12345 princess123 starwars123 monkey12345 dragon12
 abcdef1234 abcd123456 abcdefghij abcdefg123 test123456 testing123 qazwsxedc123 india12345 india@1234
 mumbai1234 pune123456 pune@12345 bharat1234 hindustan1 jaishriram jaishreeram jaimatadi1 omnamahshivaya
 ganesh1234 krishna123 sairam1234 9876543210 1122334455 1234554321 1357924680 2468013579 12345678910
-autocluster autocluster1 autocluster123 acdri12345 acdri@1234 mccia12345 company123 office1234 temp123456
+erpone1234 erpone@1234 erpone12345 apex123456 apex@12345 mccia12345 company123 office1234 temp123456
 default123 secret1234 computer12 internet123 whatever123 nothing123 samsung123 iphone1234`
     .split(/\s+/)
     .filter(Boolean),

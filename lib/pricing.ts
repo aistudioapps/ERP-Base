@@ -425,7 +425,7 @@ export function financialYear(date: Date): string {
   return `${start}-${String((start + 1) % 100).padStart(2, "0")}`;
 }
 
-/** e.g. ("ACDRI/QT", "2026-27", 1) -> "ACDRI/QT/2026-27/0001" */
+/** e.g. ("APEX/QT", "2026-27", 1) -> "APEX/QT/2026-27/0001" */
 export function formatQuoteNo(prefix: string, fy: string, seq: number): string {
   return `${prefix}/${fy}/${String(seq).padStart(4, "0")}`;
 }

@@ -16,16 +16,16 @@ export interface Actor {
 }
 
 type Resolver = () => Promise<Actor | null>;
-const g = globalThis as unknown as { acdriActorResolver?: Resolver };
+const g = globalThis as unknown as { erponeActorResolver?: Resolver };
 
 export function setActorResolver(fn: Resolver) {
-  g.acdriActorResolver = fn;
+  g.erponeActorResolver = fn;
 }
 
 /** The signed-in person for this request, or null outside a request (scripts, tests). */
 export async function currentActor(): Promise<Actor | null> {
   try {
-    return (await g.acdriActorResolver?.()) ?? null;
+    return (await g.erponeActorResolver?.()) ?? null;
   } catch {
     return null; // called outside a request
   }
@@ -51,16 +51,16 @@ export interface WriterActivity {
   data?: Record<string, unknown> | null;
 }
 type ActivityHook = (conn: unknown, e: WriterActivity) => Promise<void>;
-const h = globalThis as unknown as { acdriActivityHook?: ActivityHook };
+const h = globalThis as unknown as { erponeActivityHook?: ActivityHook };
 
 export function setActivityHook(fn: ActivityHook) {
-  h.acdriActivityHook = fn;
+  h.erponeActivityHook = fn;
 }
 
 /** Never throws: a log entry must not undo the work. */
 export async function reportActivity(conn: unknown, e: WriterActivity) {
   try {
-    await h.acdriActivityHook?.(conn, e);
+    await h.erponeActivityHook?.(conn, e);
   } catch {
     /* the Activity log is best effort */
   }

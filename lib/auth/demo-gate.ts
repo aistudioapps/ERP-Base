@@ -10,7 +10,7 @@
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { isDemoMode } from "./demo-mode";
 
-export const SESSION_COOKIE = "acdri_session";
+export const SESSION_COOKIE = "erpone_session";
 export const SESSION_DAYS = 7;
 const SESSION_SECONDS = SESSION_DAYS * 24 * 60 * 60;
 

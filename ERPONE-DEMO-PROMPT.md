@@ -1,6 +1,6 @@
-# Build Prompt: AutoCluster ERP Demo (Customers + Quotation Generator)
+# Build Prompt: ERPOne Demo (Customers + Quotation Generator)
 
-You are building a demo ERP web app for **ACDRI / AutoCluster, Pune** with two modules:
+You are building a demo ERP web app for **APEX, Pune** with two modules:
 
 1. **Customers**: add and manage customer companies, the departments they work with, and the services they use.
 2. **Quotation Generator**: pick a saved customer, add services with time / quantity, and produce a professional quotation PDF with the correct price automatically applied.
@@ -39,7 +39,7 @@ I develop on **Windows using PowerShell in the VS Code terminal**. Give every te
 
 ### Layout
 - Left sidebar: Home, Customers, Quotations, Rate Card, Settings. Collapses to a bottom bar / hamburger on mobile.
-- Top bar: "ACDRI AutoCluster" logo placeholder (left), "Demo User" (right).
+- Top bar: "APEX" logo placeholder (left), "Demo User" (right).
 
 ---
 
@@ -206,7 +206,7 @@ Desktop layout: left = the steps, right = a **sticky live summary card** (subtot
 - "+ Add custom item" for extra operations not on the rate card: description, quantity, unit, rate.
 
 **Step 3: Quotation details**
-- Quotation number: auto, format `ACDRI/QT/2026-27/0001` (financial year April to March, running number per year, never reused).
+- Quotation number: auto, format `APEX/QT/2026-27/0001` (financial year April to March, running number per year, never reused).
 - Quotation date (default today), Valid until (default today + 30 days, from Settings).
 - Subject (default "Quotation for [department names] services").
 - Notes to customer (optional).
@@ -229,13 +229,13 @@ Desktop layout: left = the steps, right = a **sticky live summary card** (subtot
 3. Store all money as numeric with 2 decimals. Never use floating point for money math (use integer paise or a decimal library).
 
 ### 6.4 Quotation PDF
-- Header: ACDRI AutoCluster logo placeholder, organisation name, address, GSTIN (from Settings), "QUOTATION" in DM Serif Display.
+- Header: APEX logo placeholder, organisation name, address, GSTIN (from Settings), "QUOTATION" in DM Serif Display.
 - Quotation no., date, valid until.
 - "To" block: customer company, address, GSTIN, PAN, contact person, phone, email, MCCIA membership ID (if member).
 - Subject line.
 - Table: Sr no., Department, Service / description, Quantity (with breakdown), Unit, Rate, Amount.
 - Totals block as in 6.3, amount in words.
-- Terms and conditions, then "For ACDRI AutoCluster, Authorised Signatory".
+- Terms and conditions, then "For APEX, Authorised Signatory".
 - Footer: page number, "This is a computer-generated quotation."
 - Clean, print-friendly, navy accents only, fits A4.
 
@@ -256,12 +256,12 @@ Desktop layout: left = the steps, right = a **sticky live summary card** (subtot
 - Organisation profile: name, address, GSTIN, phone, email, logo upload (placeholder for now).
 - MCCIA member discount % (default 10) and "Also apply to non-MSME members" (default ON).
 - GST % (default 18), home state code (default 27, Maharashtra).
-- Quotation validity in days (default 30), number prefix (default `ACDRI/QT`).
+- Quotation validity in days (default 30), number prefix (default `APEX/QT`).
 - Default terms and conditions (default text below).
 
 Default terms:
 1. Rates are standard charges for a standard test or job. Any extra operation will be charged separately.
-2. Rates are as per the ACDRI rate card effective 1 November 2025 and are confirmed in this quotation.
+2. Rates are as per the APEX rate card effective 1 November 2025 and are confirmed in this quotation.
 3. GST will be charged as applicable.
 4. This quotation is valid for 30 days from the date of issue.
 5. Payment terms: [to be confirmed].
@@ -331,7 +331,7 @@ Flow checks:
 - [ ] Selecting a customer in the quotation builder fills all their details.
 - [ ] Quantity inputs change with the service type (cc / hours / samples).
 - [ ] Totals update live; CGST + SGST for Maharashtra, IGST for other states.
-- [ ] Quotation numbers are unique and follow `ACDRI/QT/2026-27/0001`.
+- [ ] Quotation numbers are unique and follow `APEX/QT/2026-27/0001`.
 - [ ] PDF downloads in one click and fits A4.
 - [ ] Editing a rate or a customer does not change saved quotations.
 - [ ] Works on a phone screen.

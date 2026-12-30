@@ -28,9 +28,9 @@ describe("reorder", () => {
       { name: "Deccan Resins & Polymers", contactName: "Mr. Kale", phone: "98220 11111", email: "sales@deccan.example" },
       lines,
       { whatsapp: "Dear {contact_name},\n{items}\n{org_name}", emailSubject: "Order ({date})", emailBody: "{items}" },
-      { orgName: "ACDRI", date: "20 Nov 2026" },
+      { orgName: "Apex Tech Centre", date: "20 Nov 2026" },
     );
-    expect(l.message).toBe("Dear Mr. Kale,\n1. SLA resin, imported (grey): 3 bottles of 1,000 ml (3,000 ml)\n2. Nitrile gloves: 500 pcs\nACDRI");
+    expect(l.message).toBe("Dear Mr. Kale,\n1. SLA resin, imported (grey): 3 bottles of 1,000 ml (3,000 ml)\n2. Nitrile gloves: 500 pcs\nApex Tech Centre");
     expect(l.whatsappUrl).toBe(`https://wa.me/919822011111?text=${encodeURIComponent(l.message)}`);
     expect(l.mailtoUrl).toBe(`mailto:sales@deccan.example?subject=${encodeURIComponent("Order (20 Nov 2026)")}&body=${encodeURIComponent(l.body)}`);
     const none = orderLinks({ name: "LabChem", contactName: null, phone: "020 2567", email: null }, lines, { whatsapp: "Dear {contact_name}", emailSubject: "", emailBody: "" }, { orgName: "", date: "" });

@@ -41,7 +41,7 @@ export function createAuth(db: DB | Tx, opts: { nextCookies?: unknown } = {}) {
     session: { expiresIn: SESSION_DAYS * 24 * 60 * 60, updateAge: 24 * 60 * 60 },
     // Our own lockout and per-address limits live in lib/auth/sign-in-limits.ts.
     rateLimit: { enabled: false },
-    advanced: { cookiePrefix: "acdri", useSecureCookies: process.env.NODE_ENV === "production" },
+    advanced: { cookiePrefix: "erpone", useSecureCookies: process.env.NODE_ENV === "production" },
     telemetry: { enabled: false },
     // nextCookies() must be the last plugin; the app passes it in.
     plugins: [admin({ defaultRole: "user" }), ...((opts.nextCookies ? [opts.nextCookies] : []) as [])],
