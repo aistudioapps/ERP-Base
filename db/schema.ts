@@ -1311,3 +1311,20 @@ export const signInAttempts = pgTable(
 
 export type AppUser = typeof appUsers.$inferSelect;
 export type Role = typeof roles.$inferSelect;
+
+// ---- Anonymous usage report (lib/usage) ---------------------------------------------------------------------------
+/** One anonymous person's use of one module on one day (UTC): pages opened and active minutes. `code` is a keyed hash, never a user id. */
+export const usageDaily = pgTable(
+  "usage_daily",
+  {
+    day: date("day", { mode: "string" }).notNull(),
+    code: text("code").notNull(),
+    module: text("module").notNull(),
+    calls: integer("calls").notNull().default(0),
+    minutes: integer("minutes").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.day, t.code, t.module] })],
+);
+
+/** What the report job remembers: the install id and secret the owner gave, the last day sent, and whether the owner switched reporting off. */
+export const usageState = pgTable("usage_state", { key: text("key").primaryKey(), value: text("value").notNull() });

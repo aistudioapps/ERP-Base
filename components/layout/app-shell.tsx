@@ -11,6 +11,7 @@ import { TRY_AS_ROLES } from "@/db/demo-users";
 import { isDemoMode } from "@/lib/auth/demo-mode";
 import { LogoMark, Wordmark } from "@/components/brand/brand";
 import { getOrgName } from "@/lib/data";
+import { UsageBeat } from "@/components/usage-beat";
 
 /** The product (ERPOne) with the organisation using it underneath, so the two stay clearly separate. */
 function Logo() {
@@ -69,6 +70,9 @@ async function LiveNav({ variant }: { variant: "side" | "bottom" }) {
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-dvh flex-col">
+      <Suspense fallback={null}>
+        <UsageBeat />
+      </Suspense>
       <a
         href="#main"
         className="sr-only z-50 rounded-lg bg-primary px-4 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-3 focus:left-3"

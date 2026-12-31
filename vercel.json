@@ -1,5 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["sin1"],
-  "crons": [{ "path": "/api/cron/clean-up", "schedule": "0 21 * * *" }]
+  "regions": [
+    "sin1"
+  ],
+  "crons": [
+    {
+      "path": "/api/cron/clean-up",
+      "schedule": "0 21 * * *"
+    },
+    {
+      "path": "/api/cron/usage-report",
+      "schedule": "30 0 * * *"
+    }
+  ]
 }
